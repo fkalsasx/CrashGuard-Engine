@@ -9,8 +9,10 @@ CrashGuard Engine; oyun kurulumlarını keşfetmek, dosya bütünlüğünü ince
 
 ## Öne çıkan özellikler
 
-- Steam, Epic, GOG, Xbox, EA ve Ubisoft kurulumlarını bilinen başlatıcı kayıtlarından keşfeder.
+- Steam, Epic, GOG, Xbox, EA ve Ubisoft kurulumlarını keşfeder; 10 büyük PC oyunu (GTA V, Cyberpunk 2077, Skyrim SE, Assetto Corsa, Baldur's Gate 3, ELDEN RING, Fallout 4, Red Dead Redemption 2, The Witcher 3, Starfield) için özel adaptörler içerir.
 - Oyun dosyalarını **salt okunur** ve iptal edilebilir biçimde tarar.
+- Windows `.dmp` (`MDMP`) çökme dökümlerini harici bağımlılık olmadan salt okunur ayrıştırarak arızalı modülü, adres sapmasını ve doğrudan aktif mod eşleşmesini tespit eder.
+- GPU sürücüsü, DirectX/Vulkan, katman (overlay), Visual C++ ve mod yükleyici arızalarını sınıflandırarak hedefe yönelik çözüm rehberi sunar.
 - Windows çökme kayıtlarını, ana EXE bütünlüğünü ve mod eşleşmelerini kanıta göre sıralar.
 - Önem düzeyi, çözüm güveni, risk ve doğrulama planını açıkça gösterir.
 - Değişiklik gerektiren işlemlerden önce kullanıcı onayı ve geri dönüş noktası ister.
@@ -22,7 +24,7 @@ CrashGuard Engine; oyun kurulumlarını keşfetmek, dosya bütünlüğünü ince
 
 En güncel Windows 10/11 x64 sürümünü [GitHub Releases](https://github.com/fkalsasx/CrashGuard-Engine/releases/latest) sayfasından indirebilirsiniz.
 
-1. `CrashGuardEngine-v1.0.0.exe` dosyasını indirin.
+1. `CrashGuardEngine-v1.1.0.exe` dosyasını indirin.
 2. Sürüm sayfasındaki SHA-256 değeriyle dosyayı doğrulayın.
 3. EXE dosyasını çalıştırın.
 
@@ -34,12 +36,11 @@ CrashGuard Engine, eksik kanıtı kesin sonuç gibi göstermez. Oyun yolları, h
 
 ## Son doğrulama
 
-23 Eylül 2026 bakım derlemesi:
+28 Kasım 2026 (`v1.1.0`) sürümü:
 
-- 154/154 otomatik test başarılı.
+- **167/167** otomatik test başarılı (ikili MDMP minidump ayrıştırma, mod eşleme, modül sınıflandırma ve 10 oyun adaptörü dahil).
 - Release derlemesi 0 hatayla tamamlandı.
-- NuGet taramasında bilinen güvenlik açığı bulunmadı.
-- Arayüz ve paketlenmiş EXE başlangıç testleri kararlı tamamlandı.
+- Paketlenmiş `CrashGuardEngine-v1.1.0.exe` başlangıç duman testi kararlı tamamlandı.
 
 Ayrıntılar için [en güncel sürüm notlarına](https://github.com/fkalsasx/CrashGuard-Engine/releases/latest) bakın.
 
