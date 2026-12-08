@@ -1,0 +1,22 @@
+name: Game adapter request
+description: Request dedicated launcher/mod adapter support for a PC game.
+body:
+  - type: input
+    id: game
+    attributes:
+      label: Game title
+      placeholder: e.g. Monster Hunter Wilds
+    validations:
+      required: true
+  - type: input
+    id: launchers
+    attributes:
+      label: Launcher(s)
+      placeholder: Steam, Epic Games, GOG, Xbox, EA, Ubisoft
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Common mod loaders or crash log locations
+      description: Share known mod folders, loaders (e.g. REFramework, BepInEx, SKSE), or crash dump paths if known.
