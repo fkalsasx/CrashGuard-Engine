@@ -1,0 +1,27 @@
+name: Bug report
+description: Report a game discovery, integrity scan, minidump parsing, or recovery problem.
+body:
+  - type: markdown
+    attributes:
+      value: Do not include passwords, account credentials, or personal files in public issues. Redact personal usernames/paths before pasting logs.
+  - type: input
+    id: game
+    attributes:
+      label: Game name and launcher
+      placeholder: e.g. Cyberpunk 2077 (Steam) / Skyrim SE (GOG)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: CrashGuard Engine & Windows version
+      placeholder: e.g. v1.1.0 on Windows 11 24H2
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Describe what you ran, the expected result, and the observed result.
+    validations:
+      required: true
