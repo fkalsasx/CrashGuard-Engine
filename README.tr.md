@@ -9,11 +9,11 @@ CrashGuard Engine; oyun kurulumlarını keşfetmek, dosya bütünlüğünü ince
 
 ## Öne çıkan özellikler
 
-- Steam, Epic, GOG, Xbox, EA ve Ubisoft kurulumlarını keşfeder; 10 büyük PC oyunu (GTA V, Cyberpunk 2077, Skyrim SE, Assetto Corsa, Baldur's Gate 3, ELDEN RING, Fallout 4, Red Dead Redemption 2, The Witcher 3, Starfield) için özel adaptörler içerir.
+- Steam, Epic, GOG, Xbox, EA ve Ubisoft kurulumlarını keşfeder; 16 büyük PC oyunu (GTA V, Cyberpunk 2077, Skyrim SE, Assetto Corsa, Baldur's Gate 3, ELDEN RING, Fallout 4, Red Dead Redemption 2, The Witcher 3, Starfield, Hogwarts Legacy, Stardew Valley, Counter-Strike 2, Palworld, Monster Hunter: World, No Man's Sky) için özel adaptörler içerir.
 - Oyun dosyalarını **salt okunur** ve iptal edilebilir biçimde tarar.
-- Windows `.dmp` (`MDMP`) çökme dökümlerini harici bağımlılık olmadan salt okunur ayrıştırarak arızalı modülü, adres sapmasını ve doğrudan aktif mod eşleşmesini tespit eder.
-- GPU sürücüsü, DirectX/Vulkan, katman (overlay), Visual C++ ve mod yükleyici arızalarını sınıflandırarak hedefe yönelik çözüm rehberi sunar.
-- Windows çökme kayıtlarını, ana EXE bütünlüğünü ve mod eşleşmelerini kanıta göre sıralar.
+- Windows `.dmp` (`MDMP`) çökme dökümlerini harici bağımlılık olmadan salt okunur ayrıştırarak arızalı modülü, adres sapmasını, Erişim İhlali (`READ`/`WRITE`/`DEP` ve NULL işaretçi) ayrıntılarını, OS/CPU bilgisini (`SystemInfoStream`) ve doğrudan aktif mod eşleşmesini tespit eder.
+- GPU sürücüsü, DirectX/Vulkan, upscaler/frame-gen (DLSS/FSR/XeSS/Streamline), anti-cheat/DRM (EAC/BattlEye/Vanguard/FACEIT), katman (overlay), Visual C++ ve mod yükleyici (`UE4SS`, `SMAPI`, script extender) arızalarını sınıflandırır; genel sistem DLL'lerinde patlayan çökmelerde birlikte yüklü şüpheli modülleri de işaretler.
+- Windows Event `1000` ve Event `1001` (WER `APPCRASH`/`BEX64`) çökme kayıtlarını, ana EXE bütünlüğünü ve mod eşleşmelerini kanıta göre sıralar.
 - Önem düzeyi, çözüm güveni, risk ve doğrulama planını açıkça gösterir.
 - Değişiklik gerektiren işlemlerden önce kullanıcı onayı ve geri dönüş noktası ister.
 - Sonuç doğrulanmazsa güvenli geri alma yaklaşımını kullanır.
@@ -24,7 +24,7 @@ CrashGuard Engine; oyun kurulumlarını keşfetmek, dosya bütünlüğünü ince
 
 En güncel Windows 10/11 x64 sürümünü [GitHub Releases](https://github.com/fkalsasx/CrashGuard-Engine/releases/latest) sayfasından indirebilirsiniz.
 
-1. `CrashGuardEngine-v1.1.0.exe` dosyasını indirin.
+1. `CrashGuardEngine-v1.2.0.exe` dosyasını indirin.
 2. Sürüm sayfasındaki SHA-256 değeriyle dosyayı doğrulayın.
 3. EXE dosyasını çalıştırın.
 
@@ -36,11 +36,11 @@ CrashGuard Engine, eksik kanıtı kesin sonuç gibi göstermez. Oyun yolları, h
 
 ## Son doğrulama
 
-28 Kasım 2026 (`v1.1.0`) sürümü:
+9 Aralık 2026 (`v1.2.0`) sürümü:
 
-- **167/167** otomatik test başarılı (ikili MDMP minidump ayrıştırma, mod eşleme, modül sınıflandırma ve 10 oyun adaptörü dahil).
+- **181/181** otomatik test başarılı (56 baytlık MDMP Erişim İhlali & SystemInfo ayrıştırma, birlikte yüklü şüpheli modül tespiti, DLSS/FSR/Anti-Cheat sınıflandırması, Event `1001` WER XML güvenliği ve 16 oyun adaptörü dahil).
 - Release derlemesi 0 hatayla tamamlandı.
-- Paketlenmiş `CrashGuardEngine-v1.1.0.exe` başlangıç duman testi kararlı tamamlandı.
+- Paketlenmiş `CrashGuardEngine-v1.2.0.exe` başlangıç duman testi kararlı tamamlandı.
 
 Ayrıntılar için [en güncel sürüm notlarına](https://github.com/fkalsasx/CrashGuard-Engine/releases/latest) bakın.
 
